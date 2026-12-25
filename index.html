@@ -1,0 +1,80 @@
+﻿<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Happy New Year, Malouka</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#3d0621,#090208 70%);font-family:'Great Vibes',cursive;color:#ffe4ee}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+div{position:fixed;left:0;right:0;text-align:center;text-shadow:0 0 18px #ff4f9a;pointer-events:none}
+#a{top:6%;font-size:min(10vw,6vh)}#b{bottom:11%;font-size:min(6.4vw,4vh)}#tag{bottom:4%;font-size:min(6vw,3.5vh);opacity:0;transition:opacity 1s}
+button{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font:34px 'Great Vibes',cursive;color:#ffe4ee;background:#2a0717dd;border:1px solid #ff8fbd;border-radius:40px;padding:10px 30px;box-shadow:0 0 24px #ff2f8566;white-space:nowrap}
+</style></head><body>
+<canvas id="c"></canvas><div id="a"></div><div id="b"></div><div id="tag">♥ for you, Malouka ♥</div>
+<button id="go">Open your gift ♥</button><audio id="song" src="song.mp3" preload="auto"></audio>
+<script>
+const $=i=>document.getElementById(i),cv=$('c'),gl=cv.getContext('webgl'),D=[],TAU=Math.PI*2,R=(a=0,b=1)=>a+Math.random()*(b-a),O=[0,0,0];
+function dot(p,c,o,b,s,k){const j=R(.8,1.12)/255;D.push(...p,c[0]*j,c[1]*j,c[2]*j,...o,b,s,k)}
+const unit=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+function rose(o,n,S,born){n=unit(n);const e=unit(cross(n,[0,0,1])),f=cross(e,n);
+[[5,.22,.95,150,0,60],[5,.36,.9,195,5,85],[6,.52,.75,232,18,112],[6,.7,.55,245,45,135],[7,.86,.36,250,85,160],[8,1,.2,250,125,185]].forEach(([N,rad,h,...c],L)=>{
+for(let k=0;k<N;k++)for(let i=0,nv=9+L*4;i<17;i++)for(let j=0;j<nv;j++){
+const u=.3+.7*i/16,v=-1+2*j/(nv-1),g=k*TAU/N+L*.7+v*Math.PI/N*1.35,tip=1-.16*v*v,r=rad*u*tip*S,
+y=(h*.62*u**1.7*tip-.45*Math.max(0,u-.82)*L/5)*S,x=r*Math.cos(g),z=r*Math.sin(g),w=u>.9?(u-.9)*3:0,sh=.3+.75*u*u;
+dot([0,1,2].map(q=>x*e[q]+y*n[q]+z*f[q]),c.map((m,q)=>m*sh*(1-w)+[255,185,220][q]*w),o,born,2.1,1)}})}
+rose([0,500,60],[0,.75,.66],185,0);
+[[-215,445,30,-.5,.7,.5],[218,438,30,.5,.7,.5],[-105,560,-90,-.25,.95,.1],[130,565,-100,.3,.95,.1],[0,360,165,0,.45,.9],[5,540,-215,0,.9,-.45]].forEach((h,i)=>{
+rose(h.slice(0,3),h.slice(3),140,5+i*1.2);
+for(let m=0;m<600;m++){const t=R();dot([h[0]*.9*t+R(-6,6),h[1]*.9*t,h[2]*.9*t+R(-6,6)],[45,135,90],O,2+t,2,0)}});
+for(let l=0;l<170;l++){const a=R(0,TAU),r=R(170,330),y=370-(r-170)*.35+R(-45,90);
+for(let m=0;m<80;m++){const u=R(0,TAU),q=Math.sqrt(R());dot([r*Math.cos(a)+22*q*Math.cos(u),y+9*q*Math.sin(u),r*.75*Math.sin(a)+R(-12,12)],l%3?[30,115,75]:[75,155,105],O,3+R(0,1.5),2,0)}}
+for(const [y1,r0,r1,n] of [[330,34,250,7000],[-310,30,100,4000]])for(let i=0;i<n;i++){const t=R(),a=Math.floor(R(0,90))*TAU/90+t*.35,r=r0+(r1-r0)*t;
+dot([r*Math.cos(a),y1*t+(y1>0?30*Math.sin(a*5)*t**3:0),r*Math.sin(a)*.75],[190,172,180],O,1.8+t*1.6,1.8,0)}
+function ribbon(f,n,w){for(let i=0;i<n;i++){const [x,y,z]=f(R());dot([x,y+R(-w,w),z],[255,236,230],O,3.6+R(0,.8),2,3)}}
+for(const s of [-1,1]){ribbon(t=>[s*175*Math.sin(Math.PI*t),55*Math.sin(TAU*t)+25*Math.sin(Math.PI*t),95+20*Math.sin(Math.PI*t)],2400,15);
+ribbon(t=>[s*(10+105*t),-270*t+14*Math.sin(t*7),95+10*t],1500,15)}
+for(let i=0;i<70;i++)dot([R(-600,600),R(0,1700),R(-400,400)],[225,45,120],[R(30,80),R(0,9),0],0,R(4,8),2);
+for(let i=0;i<260;i++)dot([R(-430,430),R(-250,800),R(-300,300)],[255,215,230],[R(2,6),R(0,6.3),0],R(3,7),R(1.5,4.5),4);
+for(let i=D.length/12-1;i>0;i--){const j=Math.floor(R(0,i+1));for(let q=0;q<12;q++){const a=i*12+q,b=j*12+q,v=D[a];D[a]=D[b];D[b]=v}}
+const vs=`attribute vec3 p,c,o,m;uniform float t,yaw,zoom,sy,fit,big;uniform vec3 f;uniform vec2 res;varying vec3 col;
+void main(){float g=smoothstep(m.x,m.x+1.9,t);vec3 q;
+float tw=1.;if(m.z>3.5){q=p+vec3(0.,14.*sin(t+o.y),0.);tw=pow(.5+.5*sin(t*o.x+o.y),6.);g*=tw;}
+else if(m.z>2.5){q=p;}
+else if(m.z>1.5){q=vec3(p.x+40.*sin(t+o.y),mod(p.y-t*o.x,1700.)-600.,p.z);g=1.;}
+else if(m.z>.5){float a=(1.-g)*1.8;q=o+vec3(p.x*cos(a)-p.z*sin(a),p.y,p.x*sin(a)+p.z*cos(a))*vec3(.25+.75*g,.5+.5*g,.25+.75*g)*(1.+.025*sin(t*2.+o.x));}
+else q=p-vec3(0.,140.*(1.-g),0.);
+float c1=cos(yaw),s1=sin(yaw);vec3 r=q-f;float x=r.x*c1-r.z*s1,z=r.x*s1+r.z*c1;
+if(m.z>2.5&&m.z<3.5){x=p.x-(f.x*c1-f.z*s1);z=p.z-(f.x*s1+f.z*c1);}q.y=r.y;float y=q.y*.955-z*.296;z=q.y*.296+z*.955;
+float s=2000./(2000.-z)*zoom*1.12;vec2 sc=vec2(x*s,sy-y*s-960.)*fit;
+gl_Position=vec4(sc.x*2./res.x,-sc.y*2./res.y,-z/1500.,1.);
+gl_PointSize=g<.01?0.:max(1.5,m.y*2.*s*fit*big);col=c*clamp(.86+z/900.,.45,1.15)*(.35+.65*g);}`;
+const fs=`precision mediump float;varying vec3 col;uniform float alpha;
+void main(){vec2 d=gl_PointCoord-.5;float r=length(d)*2.;if(r>1.)discard;
+if(alpha<1.){float a=alpha*(1.-r);gl_FragColor=vec4(col*a,a*.5);}else gl_FragColor=vec4(col*(1.12-.45*length(d+.15)*2.),1.);}`;
+const P=gl.createProgram();
+for(const [k,src] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const s=gl.createShader(k);gl.shaderSource(s,src);gl.compileShader(s);gl.attachShader(P,s)}
+gl.linkProgram(P);gl.useProgram(P);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(D),gl.STATIC_DRAW);
+['p','c','o','m'].forEach((n,i)=>{const l=gl.getAttribLocation(P,n);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,3,gl.FLOAT,false,48,i*12)});
+const u=n=>gl.getUniformLocation(P,n),set=(n,v)=>gl.uniform1f(u(n),v);
+let start=null,drag=0,last=null;
+cv.onpointerdown=e=>{last=e.clientX;cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(last!==null){drag=Math.max(-.6,Math.min(.6,drag+(e.clientX-last)*.005));last=e.clientX}};
+cv.onpointerup=cv.onpointercancel=()=>last=null;
+$('go').onclick=()=>{start=performance.now();$('song').play().catch(()=>{});$('go').remove()};
+const type=(i,s,t,t0,d)=>$(i).textContent=s.slice(0,Math.max(0,Math.floor(s.length*(t-t0)/d)));
+const A=[[0,2.7,0,520,60,930,-.55],[3,2.1,0,500,60,930,.3],[5.5,1,0,150,0,1020,0],[8,1.95,-170,450,30,940,.45],[10.3,1.95,170,450,30,940,-.45],[12.8,1.05,0,150,0,1020,0],[20,1.15,0,190,0,1020,.2]];
+const B=[[0,1.15,0,190,0,1020,.2],[3.5,2,-150,450,30,940,.4],[7,2,150,450,30,940,-.4],[10.5,2.4,0,500,60,930,0],[14,1.15,0,190,0,1020,.2]];
+function cam(t){const K=t<20?A:B,x=t<20?t:(t-20)%14;let i=1;while(i<K.length-1&&x>K[i][0])i++;const a=K[i-1],b=K[i];let e=Math.min(1,Math.max(0,(x-a[0])/(b[0]-a[0])));e=e*e*(3-2*e);return a.slice(1).map((v,n)=>v+(b[n+1]-v)*e)}
+let Q=Math.min(devicePixelRatio,2),prev=0,sum=0,count=0,glow=true;
+function frame(now){
+if(prev){sum+=now-prev;if(++count===40){if(sum/count>24){if(Q>1)Q=Math.max(1,Q-.35);else glow=false}sum=count=0}}prev=now;
+const q=new URLSearchParams(location.search).get('t'),t=q?+q:start===null?1.2:(now-start)/1000,d=Q,w=innerWidth,h=innerHeight;
+if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d);gl.viewport(0,0,cv.width,cv.height)}
+const C=cam(t);if(last===null)drag*=.95;
+set('t',t);set('zoom',C[0]);gl.uniform3f(u('f'),C[1],C[2],C[3]);set('sy',C[4]);set('yaw',C[5]+drag+.06*Math.sin(t*.9));set('fit',Math.min(w/900,h/1920));
+gl.uniform2f(u('res'),w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);set('big',d);set('alpha',1);gl.drawArrays(gl.POINTS,0,D.length/12);
+gl.depthMask(false);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);if(glow){set('big',d*4);set('alpha',.07);gl.drawArrays(gl.POINTS,0,D.length/12)}
+$('tag').style.opacity=t>4.6?1:0;
+type('a','Happy New Year, Malouka!',t,12.6,1.8);type('b','I hope you stay happy all your life.',t,15.2,2.6);
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script></body></html>
+
